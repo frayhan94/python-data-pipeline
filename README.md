@@ -86,6 +86,20 @@ curl http://localhost:5000/api/customers?page=1&limit=5
 curl -X POST http://localhost:8000/api/ingest
 ```
 
+**Expected Response:**
+```json
+{
+  "status": "success",
+  "records_processed": 22
+}
+```
+
+**What this does:**
+- Fetches all 22 customers from Flask API (handles pagination automatically)
+- Upserts data into PostgreSQL database
+- Updates existing records or creates new ones
+- Returns success status with count of processed records
+
 5. **Get customers from database:**
 ```bash
 curl http://localhost:8000/api/customers?page=1&limit=5
