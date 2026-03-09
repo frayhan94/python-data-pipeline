@@ -107,32 +107,50 @@ curl http://localhost:8000/api/customers?page=1&limit=5
 
 ## Testing Commands
 
-### Health Checks
-```bash
-# Flask health
-curl http://localhost:5000/api/health
+### Step-by-Step Testing Guide
 
-# FastAPI health
-curl http://localhost:8000/api/health
+**Step 1: Test Flask Mock Server (Port 5001)**
+```bash
+# Health check - should show 22 customers
+curl http://localhost:5001/api/health
+
+# Test pagination - returns 3 customers
+curl "http://localhost:5001/api/customers?page=1&limit=3"
+
+# Test single customer
+curl http://localhost:5001/api/customers/CUST001
+
+# Test 404 handling
+curl http://localhost:5001/api/customers/CUST999
 ```
 
-### Data Operations
+**Step 2: Test Data Ingestion**
 ```bash
-# Get paginated customers from Flask
-curl "http://localhost:5000/api/customers?page=1&limit=3"
-
-# Get specific customer from Flask
-curl http://localhost:5000/api/customers/CUST001
-
-# Ingest all data to PostgreSQL
+# Ingest all data from Flask to PostgreSQL
 curl -X POST http://localhost:8000/api/ingest
+
+# Expected response: {"status":"success","records_processed":22}
+```
+
+**Step 3: Test FastAPI Database Queries (Port 8000)**
+```bash
+# Health check
+curl http://localhost:8000/api/health
 
 # Get paginated customers from database
 curl "http://localhost:8000/api/customers?page=1&limit=3"
 
-# Get specific customer from database
+# Get single customer from database
 curl http://localhost:8000/api/customers/CUST001
 ```
+
+### Expected Results
+
+✅ **Flask Health**: `{"status": "healthy", "total_customers": 22}`  
+✅ **Flask Pagination**: 3 customers with pagination info  
+✅ **Ingestion**: `{"status":"success","records_processed":22}`  
+✅ **Database Query**: Customers from PostgreSQL with pagination  
+✅ **404 Handling**: `{"error": "Customer not found"}`
 
 ## Database Schema
 
