@@ -70,7 +70,7 @@ async def ingest_data():
         async with httpx.AsyncClient() as client:
             while True:
                 response = await client.get(
-                    "http://mock-server:5001/api/customers",
+                    "http://mock-server:5000/api/customers",
                     params={"page": page, "limit": limit},
                     timeout=30.0,
                 )
